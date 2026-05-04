@@ -1,4 +1,4 @@
-name: Secure AI PR Reviewer
+name: AI PR Reviewer (Multi-Domain)
 
 on:
     pull_request:
@@ -11,9 +11,11 @@ permissions:
 jobs:
     review:
         runs-on: ubuntu-latest
+        outputs:
+            verdict: ${{ steps.run-reviewer.outputs.verdict }}
 
         env:
-            GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+            ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
             GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
             REPO: ${{ github.repository }}
             PR_NUMBER: ${{ github.event.pull_request.number }}
@@ -30,12 +32,15 @@ jobs:
             - name: Install dependencies
               run: npm install
 
+            - name: Run tests
+              run: npm test
+
             - name: Fetch PR Diff
               run: |
                   curl -L \
                     -H "Authorization: Bearer $GITHUB_TOKEN" \
                     -H "Accept: application/vnd.github.v3.diff" \
-                    "https://api.github.com/repos/\(REPO/pulls/\)PR_NUMBER" \
+                    "https://api.github.com/repos/$REPO/pulls/$PR_NUMBER" \
                     -o pr.diff
 
             - name: Export Diff
@@ -47,4 +52,5 @@ jobs:
                   } >> $GITHUB_ENV
 
             - name: Run reviewer
+              id: run-reviewer
               run: node index.js

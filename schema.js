@@ -7,6 +7,7 @@ const findingsSchema = z
         id: z.string(),
         title: z.string(),
         severity: severitySchema,
+        domain: z.enum(["security", "design", "architecture"]),
         summary: z.string(),
         filePath: z.string(),
         line: z.number().int().nonnegative(),
@@ -53,6 +54,11 @@ export const reviewJsonSchema = {
                         enum: ["no", "low", "medium", "high", "critical"],
                         description: "Severity level of the risks",
                     },
+                    domain: {
+                        type: "string",
+                        enum: ["security", "design", "architecture"],
+                        description: "Review domain that produced this finding",
+                    },
                     summary: {
                         type: "string",
                         description:
@@ -81,6 +87,7 @@ export const reviewJsonSchema = {
                     "id",
                     "title",
                     "severity",
+                    "domain",
                     "summary",
                     "filePath",
                     "line",

@@ -1,21 +1,20 @@
 {
   "name": "secure-ai-pr-reviewer",
-  "version": "1.0.0",
-  "description": "",
+  "version": "2.0.0",
+  "description": "Multi-domain CI/CD AI code reviewer enforcing security, design conventions, and architectural standards",
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test tests/*.test.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
     "@anthropic-ai/sdk": "^0.91.1",
-    "@google/genai": "^1.50.1",
     "@octokit/rest": "^22.0.1",
     "dotenv": "^17.4.2",
-    "gemini-ai": "^2.2.1",
+    "js-yaml": "^4.1.0",
     "zod": "^4.3.6"
   }
 }

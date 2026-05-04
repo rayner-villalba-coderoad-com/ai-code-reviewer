@@ -1,0 +1,31 @@
+version: "1.0"
+rules:
+  - id: ARCH-001
+    name: "No cross-layer imports"
+    description: "Controllers and route handlers must not import directly from data/database layers. Use service or repository patterns as intermediaries."
+    severity: high
+
+  - id: ARCH-002
+    name: "Observability required in service modules"
+    description: "New service modules must include structured logging (not console.log) and error boundary instrumentation so failures are traceable in production."
+    severity: medium
+
+  - id: ARCH-003
+    name: "No circular dependencies"
+    description: "Module imports must not form cycles. Module A importing B which imports A is a circular dependency and will cause unpredictable behavior at runtime."
+    severity: high
+
+  - id: ARCH-004
+    name: "Third-party SDK isolation"
+    description: "External SDK or API client calls must be wrapped in adapter or gateway classes. Business logic must not call third-party SDKs directly."
+    severity: medium
+
+  - id: ARCH-005
+    name: "Environment config via environment variables only"
+    description: "Configuration values (URLs, credentials, feature flags) must be read from environment variables or a config module, never hardcoded inline."
+    severity: high
+
+  - id: ARCH-006
+    name: "Shared state must be explicit"
+    description: "Module-level mutable state that is shared across requests or invocations must be clearly documented and justified. Prefer stateless modules."
+    severity: medium
