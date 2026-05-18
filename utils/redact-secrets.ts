@@ -1,4 +1,4 @@
-const secretPatterns = [
+const secretPatterns: RegExp[] = [
     /api[_-]?key\s*[:=]\s*["'][^"']+["']/gi,
     /token\s*[:=]\s*["'][^"']+["']/gi,
     /secret\s*[:=]\s*["'][^"']+["']/gi,
@@ -6,7 +6,7 @@ const secretPatterns = [
     /api_[a-z0-9]+/gi,
 ];
 
-export function redactSecrets(input) {
+export function redactSecrets(input: string): string {
     let output = input;
 
     for (const pattern of secretPatterns) {

@@ -1,4 +1,6 @@
-export default function failClosedResult(error) {
+import type { ReviewResult } from "../schema.ts";
+
+export default function failClosedResult(error: unknown): ReviewResult {
     return {
         verdict: "warn",
         summary:

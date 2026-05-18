@@ -1,8 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { reviewSchema } from "../schema.js";
+import { reviewSchema } from "../schema.ts";
+import type { Finding, ReviewResult } from "../schema.ts";
 
-const validFinding = {
+const validFinding: Finding = {
     id: "S1",
     title: "SQL Injection",
     severity: "critical",
@@ -14,7 +15,7 @@ const validFinding = {
     recommendation: "Use parameterized queries.",
 };
 
-const validResult = {
+const validResult: ReviewResult = {
     verdict: "fail",
     summary: "Critical security issue found.",
     findings: [validFinding],
@@ -40,8 +41,7 @@ test("invalid verdict throws", () => {
 });
 
 test("missing domain field throws", () => {
-    const finding = { ...validFinding };
-    delete finding.domain;
+    const { domain: _, ...finding } = validFinding;
     assert.throws(() => reviewSchema.parse({ ...validResult, findings: [finding] }));
 });
 
@@ -65,7 +65,6 @@ test("extra fields on result throw (strict mode)", () => {
 });
 
 test("missing required finding field throws", () => {
-    const finding = { ...validFinding };
-    delete finding.recommendation;
+    const { recommendation: _, ...finding } = validFinding;
     assert.throws(() => reviewSchema.parse({ ...validResult, findings: [finding] }));
 });

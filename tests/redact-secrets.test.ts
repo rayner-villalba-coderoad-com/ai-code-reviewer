@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { redactSecrets } from "../utils/redact-secrets.js";
+import { redactSecrets } from "../utils/redact-secrets.ts";
 
 test("redacts api_key assignment", () => {
     const input = `api_key = "supersecret123"`;
@@ -40,5 +40,5 @@ test("multiple secrets in one string are all redacted", () => {
     const output = redactSecrets(input);
     assert.ok(!output.includes("abc"));
     assert.ok(!output.includes("xyz"));
-    assert.equal((output.match(/\[REDACTED_SECRET\]/g) || []).length, 2);
+    assert.equal((output.match(/\[REDACTED_SECRET\]/g) ?? []).length, 2);
 });

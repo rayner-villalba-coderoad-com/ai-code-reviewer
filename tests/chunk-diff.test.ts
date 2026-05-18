@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chunkDiff } from "../utils/chunk-diff.js";
+import { chunkDiff } from "../utils/chunk-diff.ts";
 
 const FILE_A = `diff --git a/src/a.js b/src/a.js
 index 111..222 100644
@@ -33,13 +33,12 @@ test("small diff returned as single chunk", () => {
     const diff = FILE_A + FILE_B;
     const chunks = chunkDiff(diff, 12000);
     assert.equal(chunks.length, 1);
-    assert.ok(chunks[0].includes("src/a.js"));
-    assert.ok(chunks[0].includes("src/b.js"));
+    assert.ok(chunks[0]?.includes("src/a.js"));
+    assert.ok(chunks[0]?.includes("src/b.js"));
 });
 
 test("large diff split into multiple chunks", () => {
     const diff = FILE_A + FILE_B + FILE_C;
-    // Set a very small budget to force splitting
     const chunks = chunkDiff(diff, FILE_A.length + 5);
     assert.ok(chunks.length >= 2);
 });

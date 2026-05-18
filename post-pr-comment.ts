@@ -1,9 +1,10 @@
 import { Octokit } from "@octokit/rest";
-import toMarkdown from "./utils/to-markdown.js";
+import toMarkdown from "./utils/to-markdown.ts";
+import type { ReviewResult } from "./schema.ts";
 
-export default async function postPRComment(reviewResult) {
+export default async function postPRComment(reviewResult: ReviewResult): Promise<void> {
     const token = process.env.GITHUB_TOKEN;
-    const repo = process.env.REPO || process.env.GITHUB_REPOSITORY;
+    const repo = process.env.REPO ?? process.env.GITHUB_REPOSITORY;
     const prNumber = Number(process.env.PR_NUMBER);
 
     if (!token || !repo || !prNumber) {
@@ -18,7 +19,6 @@ export default async function postPRComment(reviewResult) {
 
     const octokit = new Octokit({ auth: token });
 
-    // post pr comment
     await octokit.issues.createComment({
         owner,
         repo: repoName,

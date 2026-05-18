@@ -1,7 +1,7 @@
-export function chunkDiff(diffText, maxCharsPerChunk = 12000) {
+export function chunkDiff(diffText: string, maxCharsPerChunk = 12000): string[] {
     const fileDiffs = diffText.split(/(?=^diff --git )/m).filter(Boolean);
 
-    const chunks = [];
+    const chunks: string[] = [];
     let current = "";
 
     for (const fileDiff of fileDiffs) {

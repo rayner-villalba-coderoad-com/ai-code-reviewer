@@ -1,11 +1,11 @@
 import { readFileSync, appendFileSync } from "fs";
-import postPRComment from "./post-pr-comment.js";
-import { reviewCode } from "./review.js";
-import { reviewSchema } from "./schema.js";
-import failClosedResult from "./utils/fail-closed-result.js";
-import { redactSecrets } from "./utils/redact-secrets.js";
+import postPRComment from "./post-pr-comment.ts";
+import { reviewCode } from "./review.ts";
+import { reviewSchema } from "./schema.ts";
+import failClosedResult from "./utils/fail-closed-result.ts";
+import { redactSecrets } from "./utils/redact-secrets.ts";
 
-async function main() {
+async function main(): Promise<void> {
     const isGitHubAction = process.env.GITHUB_ACTIONS === "true";
 
     const diffText = !isGitHubAction

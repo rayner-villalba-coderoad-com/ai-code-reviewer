@@ -53,4 +53,4 @@ jobs:
 
             - name: Run reviewer
               id: run-reviewer
-              run: node index.js
+              run: node index.ts

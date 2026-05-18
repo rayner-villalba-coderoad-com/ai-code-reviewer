@@ -1,8 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import toMarkdown from "../utils/to-markdown.js";
+import toMarkdown from "../utils/to-markdown.ts";
+import type { Finding, ReviewResult } from "../schema.ts";
 
-const securityFinding = {
+const securityFinding: Finding = {
     id: "S1",
     title: "SQL Injection",
     severity: "critical",
@@ -14,7 +15,7 @@ const securityFinding = {
     recommendation: "Use parameterized queries.",
 };
 
-const designFinding = {
+const designFinding: Finding = {
     id: "D1",
     title: "Magic number",
     severity: "low",
@@ -26,7 +27,7 @@ const designFinding = {
     recommendation: "Extract 42 into a named constant.",
 };
 
-const archFinding = {
+const archFinding: Finding = {
     id: "A1",
     title: "Cross-layer import",
     severity: "high",
@@ -38,19 +39,20 @@ const archFinding = {
     recommendation: "Use a repository or service layer.",
 };
 
+const pass: ReviewResult = { verdict: "pass", summary: "All good.", findings: [] };
+const warn: ReviewResult = { verdict: "warn", summary: "Minor.", findings: [] };
+const fail: ReviewResult = { verdict: "fail", summary: "Bad.", findings: [securityFinding] };
+
 test("pass verdict shows checkmark", () => {
-    const md = toMarkdown({ verdict: "pass", summary: "All good.", findings: [] });
-    assert.ok(md.includes("✅ PASS"));
+    assert.ok(toMarkdown(pass).includes("✅ PASS"));
 });
 
 test("warn verdict shows warning icon", () => {
-    const md = toMarkdown({ verdict: "warn", summary: "Minor.", findings: [] });
-    assert.ok(md.includes("⚠️ WARN"));
+    assert.ok(toMarkdown(warn).includes("⚠️ WARN"));
 });
 
 test("fail verdict shows red X", () => {
-    const md = toMarkdown({ verdict: "fail", summary: "Bad.", findings: [securityFinding] });
-    assert.ok(md.includes("❌ FAIL"));
+    assert.ok(toMarkdown(fail).includes("❌ FAIL"));
 });
 
 test("security findings appear under security header", () => {

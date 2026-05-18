@@ -1,26 +1,27 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mergeResults } from "../utils/merge-results.js";
+import { mergeResults } from "../utils/merge-results.ts";
+import type { ReviewResult } from "../schema.ts";
 
-const passSecurity = {
+const passSecurity: ReviewResult = {
     verdict: "pass",
     summary: "No security issues.",
     findings: [],
 };
 
-const passDesign = {
+const passDesign: ReviewResult = {
     verdict: "pass",
     summary: "No design issues.",
     findings: [],
 };
 
-const passArch = {
+const passArch: ReviewResult = {
     verdict: "pass",
     summary: "No architectural issues.",
     findings: [],
 };
 
-const warnDesign = {
+const warnDesign: ReviewResult = {
     verdict: "warn",
     summary: "Minor design issues.",
     findings: [
@@ -28,7 +29,7 @@ const warnDesign = {
     ],
 };
 
-const failSecurity = {
+const failSecurity: ReviewResult = {
     verdict: "fail",
     summary: "SQL injection found.",
     findings: [
@@ -36,7 +37,7 @@ const failSecurity = {
     ],
 };
 
-const highArch = {
+const highArch: ReviewResult = {
     verdict: "warn",
     summary: "Cross-layer import.",
     findings: [
