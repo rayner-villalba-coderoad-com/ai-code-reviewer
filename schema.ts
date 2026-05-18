@@ -1,12 +1,19 @@
 import z from "zod";
 
 const severitySchema = z.enum(["no", "low", "medium", "high", "critical"]);
+const domainSchema = z.enum(["security", "design", "architecture"]);
+const verdictSchema = z.enum(["pass", "warn", "fail"]);
 
-const findingsSchema = z
+export type Severity = z.infer<typeof severitySchema>;
+export type Domain = z.infer<typeof domainSchema>;
+export type Verdict = z.infer<typeof verdictSchema>;
+
+export const findingsSchema = z
     .object({
         id: z.string(),
         title: z.string(),
         severity: severitySchema,
+        domain: domainSchema,
         summary: z.string(),
         filePath: z.string(),
         line: z.number().int().nonnegative(),
@@ -15,13 +22,17 @@ const findingsSchema = z
     })
     .strict();
 
+export type Finding = z.infer<typeof findingsSchema>;
+
 export const reviewSchema = z
     .object({
-        verdict: z.enum(["pass", "warn", "fail"]),
+        verdict: verdictSchema,
         summary: z.string(),
         findings: z.array(findingsSchema),
     })
     .strict();
+
+export type ReviewResult = z.infer<typeof reviewSchema>;
 
 export const reviewJsonSchema = {
     type: "object",
@@ -53,15 +64,18 @@ export const reviewJsonSchema = {
                         enum: ["no", "low", "medium", "high", "critical"],
                         description: "Severity level of the risks",
                     },
+                    domain: {
+                        type: "string",
+                        enum: ["security", "design", "architecture"],
+                        description: "Review domain that produced this finding",
+                    },
                     summary: {
                         type: "string",
-                        description:
-                            "Summary of the finding in one or two lines",
+                        description: "Summary of the finding in one or two lines",
                     },
                     filePath: {
                         type: "string",
-                        description:
-                            "Path of the file where finding was detected",
+                        description: "Path of the file where finding was detected",
                     },
                     line: {
                         type: "integer",
@@ -69,8 +83,7 @@ export const reviewJsonSchema = {
                     },
                     evidence: {
                         type: "string",
-                        description:
-                            "Evidence supporting the vulnerability claim",
+                        description: "Evidence supporting the vulnerability claim",
                     },
                     recommendation: {
                         type: "string",
@@ -81,6 +94,7 @@ export const reviewJsonSchema = {
                     "id",
                     "title",
                     "severity",
+                    "domain",
                     "summary",
                     "filePath",
                     "line",
@@ -92,4 +106,4 @@ export const reviewJsonSchema = {
     },
     additionalProperties: false, // Enforces a strict schema for OWASP LLM02 safety
     required: ["verdict", "summary", "findings"],
-};
+} as const;

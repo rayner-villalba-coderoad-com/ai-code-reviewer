@@ -1,0 +1,31 @@
+version: "1.0"
+rules:
+  - id: DES-001
+    name: "Single Responsibility Principle"
+    description: "Each function or class should have exactly one reason to change. Functions that mix I/O, business logic, and formatting should be split."
+    severity: medium
+
+  - id: DES-002
+    name: "No magic numbers or strings"
+    description: "Literal values used more than once, or whose meaning is not self-evident, must be extracted into named constants."
+    severity: low
+
+  - id: DES-003
+    name: "DRY - Don't Repeat Yourself"
+    description: "Logic duplicated across two or more locations must be extracted into a shared utility or helper. Copy-paste code causes divergent bugs."
+    severity: medium
+
+  - id: DES-004
+    name: "Naming conventions"
+    description: "Variables and functions: camelCase. Classes and types: PascalCase. Module-level constants: SCREAMING_SNAKE_CASE. Boolean variables: prefix with is/has/should."
+    severity: low
+
+  - id: DES-005
+    name: "Cyclomatic complexity limit"
+    description: "Functions must not exceed a cyclomatic complexity of 10 (max 10 independent execution paths). Deeply nested conditionals must be refactored."
+    severity: medium
+
+  - id: DES-006
+    name: "Functions should be small and focused"
+    description: "Functions longer than ~40 lines are a signal of mixed responsibilities. Break them into smaller, well-named sub-functions."
+    severity: low
